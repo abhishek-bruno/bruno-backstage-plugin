@@ -55,6 +55,8 @@ The Bruno dashboard lists all your collections. Search by name, or filter by own
 
 [Open the dashboard](https://backstage.usebruno.com/bruno)
 
+![Searching collections in the Bruno dashboard](assets/search-collections.png)
+
 ### Add a collection from Backstage
 
 Paste the URL of a collection folder, pick an owner and the APIs it covers, and the plugin opens a pull request on GitHub for you.
@@ -65,7 +67,11 @@ Paste the URL of a collection folder, pick an owner and the APIs it covers, and 
 
 ### Open in Bruno
 
-Found the collection you need? Open it in the Bruno app with one click and start sending requests.
+Open any collection in the Bruno app with one click and start sending requests.
+
+[See it on the Spotify Music Discovery collection](https://backstage.usebruno.com/catalog/default/bruno/spotify-music-discovery-collection)
+
+![Bruno card with the Open in Bruno button on a collection page](assets/open-in-bruno.png)
 
 ## Quick start
 
