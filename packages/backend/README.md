@@ -65,7 +65,7 @@ served under `/api/bruno`.
 
 The staging file is loaded on top of the other two: `yarn start:staging` from the repository root
 locally, or `docker-compose.staging.yaml` in Docker. See the
-[contributing guide](../../CONTRIBUTING.md#staging-instance) for the two instances.
+[contributing guide](../../CONTRIBUTING.md#sign-in-and-permissions) to set it up.
 
 `src/githubAuthModule.ts` registers the GitHub provider with the custom `usernameWithGuestsGroup`
 sign-in resolver, passed in code as described in

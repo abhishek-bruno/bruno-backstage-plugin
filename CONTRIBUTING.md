@@ -8,12 +8,12 @@ Just want to use the plugin? Start with the [README](README.md).
 
 - [Run the demo](#run-the-demo)
 - [Work on the plugins](#work-on-the-plugins)
+- [Sign-in and permissions](#sign-in-and-permissions)
 - [Open a pull request](#open-a-pull-request)
 - [Repository layout](#repository-layout)
 - [Commands](#commands)
 - [The demo catalog](#the-demo-catalog)
 - [End-to-end tests](#end-to-end-tests)
-- [Staging instance](#staging-instance)
 - [Publishing](#publishing)
 
 ## Run the demo
@@ -73,6 +73,31 @@ To work on one plugin by itself, run `yarn start` in its folder. The frontend pl
 - **Frontend:** `app.packages: all` in `app-config.yaml` makes Backstage load every frontend plugin listed in `packages/app/package.json`. `src/App.tsx` adds only what Backstage can't find by itself, such as `brunoAppModule` and `brunoCatalogModule`.
 - **Backend:** every plugin is added by hand in `packages/backend/src/index.ts`.
 
+## Sign-in and permissions
+
+By default, the demo signs you in as a guest and turns permissions off. To work on sign-in, permissions or pull requests from Backstage, run it with GitHub sign-in and permissions turned on:
+
+|             | Default             | With sign-in and permissions                  |
+| ----------- | ------------------- | --------------------------------------------- |
+| Command     | `yarn start`        | `yarn start:staging`                          |
+| Config      | `app-config.yaml`   | `app-config.yaml` + `app-config.staging.yaml` |
+| Sign-in     | Automatic, as guest | Guest or GitHub                               |
+| Permissions | Off                 | On                                            |
+
+To set up GitHub sign-in:
+
+1. Create a [GitHub OAuth app](https://backstage.io/docs/auth/github/provider) with the callback URL `http://localhost:7007/api/auth/github/handler/frame`.
+2. Add its ID and secret to `.env`:
+
+   ```sh
+   AUTH_GITHUB_CLIENT_ID=<client ID>
+   AUTH_GITHUB_CLIENT_SECRET=<client secret>
+   ```
+
+3. Run `yarn start:staging`, or `yarn start:legacy:staging` for the legacy frontend system.
+
+The permission rules are in `packages/backend/src/permissionPolicy.ts`. Change them there to test what different users can do.
+
 ## Open a pull request
 
 1. Create a branch from `main`.
@@ -101,7 +126,7 @@ If you changed how people install or configure a plugin, update its README too.
 | `packages/app-legacy`   | [Demo app](packages/app-legacy/README.md) on the legacy frontend system                  |
 | `packages/backend`      | [Demo backend](packages/backend/README.md)                                               |
 | `e2e-tests`             | Playwright tests for the whole app                                                       |
-| `app-config*.yaml`      | Config for local development, the legacy app, staging and production                     |
+| `app-config*.yaml`      | Config for the demo, the legacy app, sign-in and permissions, and production             |
 
 ## Commands
 
@@ -178,23 +203,6 @@ Permissions are turned on for these tests. Pick a user with `test.use({ user: 'b
 - Use the tags `@new-only` and `@legacy-only` for tests that run on one frontend system.
 - Use the tag `@external` for tests that load the real Bruno CDN. CI skips them.
 - Keep the tests on a single worker. Adding or editing a collection briefly affects other pages, which can fail tests running at the same time.
-
-## Staging instance
-
-Staging runs the same code as the public demo, with different config:
-
-|                 | Public demo         | Staging                                                                   |
-| --------------- | ------------------- | ------------------------------------------------------------------------- |
-| Config          | `app-config.yaml`   | `app-config.yaml` + `app-config.staging.yaml`                             |
-| Sign-in         | Automatic, as guest | Guest or GitHub                                                           |
-| Permissions     | Off                 | On, with the demo policy                                                  |
-| Run locally     | `yarn start`        | `yarn start:staging`                                                      |
-| Run with Docker | `docker compose up` | `docker compose -f docker-compose.yaml -f docker-compose.staging.yaml up` |
-
-- **GitHub sign-in:** create a [GitHub OAuth app](https://backstage.io/docs/auth/github/provider) with the callback URL `<backend URL>/api/auth/github/handler/frame`. Add its ID and secret to `.env` as `AUTH_GITHUB_CLIENT_ID` and `AUTH_GITHUB_CLIENT_SECRET`.
-- **Access:** anyone with a GitHub account can sign in to staging. All users, including guests, get every Bruno permission.
-- **Docker:** build the backend first. The steps are at the top of `packages/backend/Dockerfile`.
-- **Legacy frontend:** use `yarn start:legacy:staging`.
 
 ## Publishing
 
