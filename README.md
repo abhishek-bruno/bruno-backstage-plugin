@@ -149,7 +149,7 @@ The plugin reads collections with the Git access already set up in your Backstag
 
 |                  | Supported                                                                                       |
 | ---------------- | ----------------------------------------------------------------------------------------------- |
-| Backstage        | 1.51 to 1.57                                                                                    |
+| Backstage        | 1.51 or later (tested up to 1.57)                                                               |
 | Frontend system  | New and legacy                                                                                  |
 | Backend system   | New                                                                                             |
 | Read collections | GitHub, GitHub Enterprise, GitLab, Bitbucket Cloud                                              |

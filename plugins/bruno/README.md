@@ -33,7 +33,7 @@ Bring your [Bruno](https://www.usebruno.com) collections into [Backstage](https:
 
 ## Requirements
 
-- Backstage 1.51 to 1.57
+- Backstage 1.51 or later (tested up to 1.57)
 - The new backend system
 - The new or legacy frontend system
 - Collections stored on GitHub, GitHub Enterprise, GitLab or Bitbucket Cloud
