@@ -43,8 +43,26 @@ To run the demo on the legacy frontend system, use `yarn start:legacy` and open 
 
 The demo apps install the published plugins from npm, so they don't pick up your local changes by default. To run the demo with your local code:
 
-1. Set the version to `workspace:^` for `@usebruno/backstage-plugin` in `packages/app/package.json` and `packages/app-legacy/package.json`, and for `@usebruno/backstage-plugin-backend` in `packages/backend/package.json`.
-2. Run `yarn install`, then `yarn start`.
+1. In these three files, change the plugin's version to `workspace:^`:
+
+   | File                               | Package to change                    |
+   | ---------------------------------- | ------------------------------------ |
+   | `packages/app/package.json`        | `@usebruno/backstage-plugin`         |
+   | `packages/app-legacy/package.json` | `@usebruno/backstage-plugin`         |
+   | `packages/backend/package.json`    | `@usebruno/backstage-plugin-backend` |
+
+   For example, in `packages/app/package.json`:
+
+   ```json
+   "@usebruno/backstage-plugin": "workspace:^"
+   ```
+
+2. Install and start the demo:
+
+   ```sh
+   yarn install
+   yarn start
+   ```
 
 Don't commit these version changes or the `yarn.lock` changes that come with them.
 
