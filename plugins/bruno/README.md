@@ -4,7 +4,7 @@ Bring your [Bruno](https://www.usebruno.com) collections into [Backstage](https:
 
 [Live demo](https://backstage.usebruno.com) | [Documentation](https://docs.usebruno.com/integrations/backstage/overview) | [GitHub](https://github.com/usebruno/bruno-backstage-plugin)
 
-![Bruno dashboard in Backstage](https://raw.githubusercontent.com/usebruno/bruno-backstage-plugin/a5ca5b4aa653cc8de4edfb274302e36d6fcb0b4b/assets/dashboard.png)
+![Bruno dashboard in Backstage](https://raw.githubusercontent.com/usebruno/bruno-backstage-plugin/main/assets/dashboard.png)
 
 ## Features
 
