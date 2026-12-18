@@ -161,7 +161,7 @@ const app = createApp({
 
 ```ts
 // packages/app/src/apis.ts
-import { createApiFactory } from '@backstage/core-plugin-api';
+import { AnyApiFactory, createApiFactory } from '@backstage/core-plugin-api';
 import { DefaultEntityPresentationApi } from '@backstage/plugin-catalog';
 import {
   catalogApiRef,
